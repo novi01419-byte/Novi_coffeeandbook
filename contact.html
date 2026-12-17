@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="page-animations.css">
+<script src="page-animations.js" defer></script>
+<title>Contact Us — Coffee &amp; Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  header {
+    background: #3b2417;
+    color: #fff;
+    border-bottom: 1px solid rgba(200, 157, 84, 0.3);
+  }
+
+  .logo {
+    color: #fff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .logo span {
+    color: #f4d3a1;
+    font-style: italic;
+  }
+
+  nav a {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  nav a:hover,
+  nav a.active-link {
+    color: #f4d3a1;
+  }
+
+  .cart-link {
+    background: #563a2b;
+    color: #fff;
+  }
+
+  .cart-link:hover {
+    background: #8e674b;
+    color: #fff;
+  }
+
+  .page-title h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+    word-spacing: 0.01em;
+  }
+
+  .contact {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 6% 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    width: 100%;
+    background: #fffdfb;
+    border: 1px solid #e6d4c3;
+    border-radius: 20px;
+    padding: clamp(22px, 4vw, 36px);
+    box-shadow: 0 8px 22px rgba(59, 36, 23, 0.05);
+  }
+
+  .contact-info-card {
+    background: linear-gradient(135deg, #fffdfb, #f8efe4);
+  }
+
+  .contact-info-card h2,
+  .contact-form-card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(30px, 4vw, 38px);
+    color: #3b2417;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .contact-lead {
+    font-size: 14px;
+    color: #755d4c;
+    margin-bottom: 20px;
+  }
+
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .contact-item {
+    padding: 12px 0;
+    border-top: 1px dashed #e6d4c3;
+  }
+
+  .contact-item:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .contact-item h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    color: #3b2417;
+    margin-bottom: 2px;
+  }
+
+  .contact-item p {
+    font-size: 13.5px;
+    color: #755d4c;
+    margin: 0;
+  }
+
+  .contact-item a {
+    color: #8b5e3c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .contact-item a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contact-form-card .form-intro {
+    margin-bottom: 22px;
+  }
+
+  .contact-form-card .form-step {
+    margin: 22px 0 10px;
+    color: #493326;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .contact-form-card label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #3b2417;
+    margin-top: 4px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .contact-form-card input,
+  .contact-form-card select,
+  .contact-form-card textarea {
+    margin: 7px 0 15px;
+    border-radius: 10px;
+    border-color: #dfd0c0;
+    color: #493326;
+    font-size: 14px;
+  }
+
+  .contact-form-card input:focus,
+  .contact-form-card select:focus,
+  .contact-form-card textarea:focus {
+    outline: 3px solid rgba(139, 94, 60, 0.16);
+    border-color: #8b5e3c;
+  }
+
+  .contact-form-card textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+
+  .contact-form-card .submit-feedback {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .form-status {
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 20px;
+    color: #493326;
+  }
+
+  .form-status[data-state="error"] {
+    color: #a33b2f;
+  }
+
+
+  /* ===== Formulir Kritik & Saran (gaya kartu layanan) ===== */
+  .feedback-card {
+    --fb-accent: #b3382c;
+    --fb-accent-soft: #fdf1ef;
+    --fb-ok: #2f7a3f;
+    --fb-dark: #25150c;
+    --fb-sand: #f4ebdf;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  }
+
+  .feedback-card h2 {
+    font-size: clamp(26px, 4vw, 32px);
+    margin-bottom: 4px;
+  }
+
+  .response-badge {
+    display: inline-block;
+    margin: 2px 0 18px;
+    padding: 5px 11px;
+    border: 1px solid #efb4ac;
+    border-radius: 8px;
+    background: var(--fb-accent-soft);
+    color: var(--fb-accent);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .form-divider {
+    border: 0;
+    border-top: 1px solid #eadccc;
+    margin: 0 0 18px;
+  }
+
+  .feedback-card .field-caption {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b5546;
+  }
+
+  .service-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid #eadccc;
+    border-radius: 14px;
+    background: var(--fb-sand);
+    margin-bottom: 20px;
+  }
+
+  .service-tab {
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #4b382c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+
+  .service-tab:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .service-tab[aria-selected="true"] {
+    background: #fff;
+    color: var(--fb-accent);
+    box-shadow: 0 1px 4px rgba(59, 36, 23, 0.12);
+  }
+
+  .pick-box {
+    padding: 16px;
+    border: 1px solid #e8c9c3;
+    border-radius: 16px;
+    background: #fbf5ee;
+    margin-bottom: 4px;
+  }
+
+  .pick-box[hidden] {
+    display: none;
+  }
+
+  .pick-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .pick-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #3b2417;
+  }
+
+  .pick-title svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--fb-accent);
+  }
+
+  .clear-picks {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fb-accent);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .clear-picks:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .clear-picks[hidden] {
+    display: none;
+  }
+
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .cat-pill {
+    padding: 6px 13px;
+    border: 1px solid #d9c8b5;
+    border-radius: 999px;
+    background: #fff;
+    color: #4b382c;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cat-pill:hover {
+    border-color: var(--fb-dark);
+  }
+
+  .cat-pill.active {
+    border-color: var(--fb-dark);
+    background: var(--fb-dark);
+    color: #fff;
+  }
+
+  .pick-scroll {
+    max-height: 292px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #8a7a70 transparent;
+  }
+
+  .pick-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .pick-scroll::-webkit-scrollbar-thumb {
+    background: #8a7a70;
+    border-radius: 999px;
+  }
+
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .contact-form-card .pick-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid #e3d2c0;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .contact-form-card .pick-card:hover {
+    border-color: #c9a98f;
+  }
+
+  .contact-form-card .pick-card.selected {
+    border-color: var(--fb-accent);
+    background: var(--fb-accent-soft);
+  }
+
+  .pick-card img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #eadccc;
+  }
+
+  .pick-card-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .pick-card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2e1d13;
+    line-height: 1.3;
+  }
+
+  .pick-card-price {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: #6b5546;
+  }
+
+  .contact-form-card .pick-card input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid #d3bfae;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .contact-form-card .pick-card input[type="checkbox"]:checked {
+    border-color: var(--fb-accent);
+    background: var(--fb-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+  }
+
+  .contact-form-card .pick-card input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgba(179, 56, 44, 0.25);
+    outline-offset: 2px;
+  }
+
+  .picked-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+
+  .picked-row[hidden] {
+    display: none;
+  }
+
+  .picked-label {
+    color: var(--fb-ok);
+    font-weight: 600;
+  }
+
+  .picked-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 11px;
+    border: 1px solid var(--fb-accent);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--fb-accent);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .picked-chip span {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .feedback-card .form-step {
+    margin: 20px 0 10px;
+  }
+
+  .section-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-chip {
+    padding: 9px 15px;
+    border: 1px solid #d9c8b5;
+    border-radius: 10px;
+    background: #fbf5ee;
+    color: #4b382c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .section-chip:hover {
+    border-color: var(--fb-accent);
+  }
+
+  .section-chip[aria-pressed="true"] {
+    border-color: var(--fb-accent);
+    background: #fff;
+    color: var(--fb-accent);
+    box-shadow: 0 0 0 1px var(--fb-accent) inset;
+  }
+
+  .section-hint {
+    margin: 10px 0 18px;
+    font-size: 12.5px;
+    color: #6b5546;
+    min-height: 19px;
+  }
+
+  .section-hint b {
+    color: #3b2417;
+  }
+
+  .feedback-card :focus-visible {
+    outline: 3px solid rgba(179, 56, 44, 0.25);
+    outline-offset: 2px;
+  }
+
+  footer {
+    background: #25150c;
+    color: #fff;
+  }
+
+  footer p {
+    color: #e6d0b8;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  @media (max-width: 600px) {
+    .contact-info-grid,
+    .form-row-2 {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      padding: 20px;
+    }
+
+    .service-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pick-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pick-box {
+      padding: 12px;
+    }
+
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">☕ Coffee <span>&amp; Book</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="contact.html" class="active-link">Contact Us</a>
+    <a href="cart.html" class="cart-link">🛒 Keranjang (<span class="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <p class="subtitle">KAMI SENANG MENDENGARMU</p>
+  <h1>Contact <i>Us</i></h1>
+  <p>Bagikan pengalaman dan ide agar Coffee and Book selalu jadi ruang nyaman untukmu.</p>
+</section>
+
+<section class="contact">
+  <aside class="contact-info-card">
+    <h2>Let's Talk!</h2>
+    <p class="contact-lead">Tim kami siap membantu kebutuhan pesanan maupun kunjunganmu.</p>
+
+    <div class="contact-info-grid">
+      <div class="contact-item">
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">0852-8158-5181</a></p>
+      </div>
+
+      <div class="contact-item">
+        <h3>Instagram</h3>
+        <p><a href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">@coffeeandbook.id</a></p>
+      </div>
+
+      <div class="contact-item">
+        <h3>Jam Operasional</h3>
+        <p>Senin – Minggu • 08.00 – 22.00 WIB</p>
+      </div>
+
+      <div class="contact-item">
+        <h3>Lokasi</h3>
+        <p>Jl. Kenangan Senja No. 12, Jatiroto</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <a href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer" class="btn">
+        Chat WhatsApp Langsung
+      </a>
+    </div>
+  </aside>
+
+  <form class="contact-form-card feedback-card" id="feedback-form" novalidate>
+    <h2>Formulir Kritik &amp; Saran</h2>
+    <p class="contact-lead form-intro">Setiap masukan tercatat dan langsung dibaca oleh tim Coffee and Book.</p>
+    <span class="response-badge">GARANSI RESPON 1×24 JAM</span>
+    <hr class="form-divider">
+
+    <p class="field-caption">Pilih Topik Layanan</p>
+    <div class="service-tabs" role="tablist" aria-label="Topik layanan">
+      <button type="button" class="service-tab" role="tab" data-tab="kritik" aria-selected="true">Kritik</button>
+      <button type="button" class="service-tab" role="tab" data-tab="menu" aria-selected="false">Tanya Menu</button>
+      <button type="button" class="service-tab" role="tab" data-tab="saran" aria-selected="false">Saran Layanan</button>
+      <button type="button" class="service-tab" role="tab" data-tab="reservasi" aria-selected="false">Reservasi</button>
+    </div>
+
+    <div class="pick-box" id="product-box">
+      <div class="pick-head">
+        <p class="pick-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span id="product-title"></span></p>
+        <button type="button" class="clear-picks" id="clear-products" hidden>Hapus Pilihan (0)</button>
+      </div>
+      <div class="cat-pills" id="cat-pills" role="group" aria-label="Filter kategori menu"></div>
+      <div class="pick-scroll" tabindex="0" aria-label="Daftar produk">
+        <div class="pick-grid" id="pick-grid"></div>
+      </div>
+      <div class="picked-row" id="picked-row" hidden>
+        <span class="picked-label">Produk dipilih (<span id="picked-count">0</span>):</span>
+        <span id="picked-chips" style="display:contents"></span>
+      </div>
+    </div>
+
+    <p class="form-step" id="section-title"></p>
+    <div class="section-chips" id="section-chips" role="group" aria-label="Pilihan bagian"></div>
+    <p class="section-hint" id="section-hint"></p>
+
+    <div class="form-row-2">
+      <div>
+        <label for="feedback-name">Nama Anda (Opsional)</label>
+        <input type="text" id="feedback-name" placeholder="Boleh dikosongkan / Anonim">
+      </div>
+      <div>
+        <label for="feedback-contact">No. WhatsApp / Email (Jika ingin direspons)</label>
+        <input type="text" id="feedback-contact" placeholder="Contoh: 0812xxxx atau email@contoh.com">
+      </div>
+    </div>
+
+    <label for="feedback-message" id="message-label">Isi Kritik &amp; Harapan Perbaikan</label>
+    <textarea id="feedback-message" placeholder="" required></textarea>
+
+    <button class="btn submit-feedback" type="submit">Kirim ke WhatsApp</button>
+    <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip Your Coffee, Enjoy Your Story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip Your Coffee, Enjoy Your Story.</span>
+  </div>
+</footer>
+
+<script src="image/menu-product-images.js"></script>
+<script src="promo-data.js"></script>
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const $ = (id) => document.getElementById(id);
+    const form = $("feedback-form");
+    if (!form) return;
+
+    const statusEl = $("feedback-status");
+    const tabs = document.querySelectorAll(".service-tab");
+    const productBox = $("product-box");
+    const productTitle = $("product-title");
+    const catPills = $("cat-pills");
+    const pickGrid = $("pick-grid");
+    const pickedRow = $("picked-row");
+    const pickedChips = $("picked-chips");
+    const pickedCount = $("picked-count");
+    const clearBtn = $("clear-products");
+    const sectionTitle = $("section-title");
+    const sectionChips = $("section-chips");
+    const sectionHint = $("section-hint");
+    const messageLabel = $("message-label");
+    const messageBox = $("feedback-message");
+
+    /* ---------- Data produk (sama dengan halaman Menu) ---------- */
+    const MENU_ROWS = [
+      ["k1", "Kopi Susu Gula Aren", 22000, "coffee"],
+      ["k2", "Caffè Latte", 24000, "coffee"],
+      ["k3", "Espresso", 18000, "coffee"],
+      ["k4", "Cappuccino", 23000, "coffee"],
+      ["k5", "Flat White", 25000, "coffee"],
+      ["k6", "Americano", 18000, "coffee"],
+      ["k7", "Caffè Mocha", 27000, "coffee"],
+      ["k8", "Caramel Macchiato", 28000, "coffee"],
+      ["k9", "Vanilla Latte", 27000, "coffee"],
+      ["k10", "Hazelnut Latte", 27000, "coffee"],
+      ["k11", "Kopi Tubruk", 16000, "coffee"],
+      ["k12", "Cold Brew", 25000, "coffee"],
+      ["k13", "Affogato", 29000, "coffee"],
+      ["k14", "Kopi Susu Pandan", 24000, "coffee"],
+      ["k15", "Espresso Tonic", 26000, "coffee"],
+      ["k16", "Cortado", 24000, "coffee"],
+      ["nk1", "Matcha Latte", 25000, "noncoffee"],
+      ["nk2", "Dark Chocolate", 24000, "noncoffee"],
+      ["nk3", "Red Velvet Latte", 24000, "noncoffee"],
+      ["nk4", "Lemon Tea", 19000, "noncoffee"],
+      ["nk5", "Strawberry Milk", 23000, "noncoffee"],
+      ["nk6", "Taro Latte", 25000, "noncoffee"],
+      ["nk7", "Mint Chocolate", 26000, "noncoffee"],
+      ["nk8", "Chai Latte", 24000, "noncoffee"],
+      ["nk9", "Honey Lemon", 21000, "noncoffee"],
+      ["nk10", "Lychee Tea", 22000, "noncoffee"],
+      ["nk11", "Mango Yakult", 24000, "noncoffee"],
+      ["nk12", "Thai Tea", 23000, "noncoffee"],
+      ["nk13", "Vanilla Milk", 20000, "noncoffee"],
+      ["nk14", "Peach Tea", 22000, "noncoffee"],
+      ["nk15", "Coconut Milkshake", 26000, "noncoffee"],
+      ["nk16", "Mango Lassi", 25000, "noncoffee"],
+      ["m1", "Classic Tiramisu", 28000, "sweet"],
+      ["m2", "Butter Croissant", 20000, "sweet"],
+      ["m3", "Choco Fudge Cake", 27000, "sweet"],
+      ["m4", "Cinnamon Roll", 23000, "sweet"],
+      ["m5", "Red Velvet Cake", 28000, "sweet"],
+      ["m6", "Chocolate Brownies", 22000, "sweet"],
+      ["m7", "New York Cheesecake", 30000, "sweet"],
+      ["m8", "Chocolate Muffin", 18000, "sweet"],
+      ["m9", "Apple Pie", 25000, "sweet"],
+      ["m10", "Banana Bread", 20000, "sweet"],
+      ["m11", "Panna Cotta", 26000, "sweet"],
+      ["m12", "Choco Chip Cookie", 15000, "sweet"],
+      ["m13", "Lemon Tart", 24000, "sweet"],
+      ["m14", "Waffle with Honey", 26000, "sweet"],
+      ["m15", "Strawberry Shortcake", 29000, "sweet"],
+      ["m16", "Lemon Meringue Pie", 26000, "sweet"],
+      ["a1", "Garlic Cheese Bread", 22000, "savory"],
+      ["a2", "French Fries", 20000, "savory"],
+      ["a3", "Savory Puff Pastry", 25000, "savory"],
+      ["a4", "Cheesy Toast", 21000, "savory"],
+      ["a5", "Chicken Sandwich", 30000, "savory"],
+      ["a6", "Tuna Melt", 32000, "savory"],
+      ["a7", "Chicken Croissant", 28000, "savory"],
+      ["a8", "Sausage Roll", 24000, "savory"],
+      ["a9", "Onion Rings", 18000, "savory"],
+      ["a10", "Chicken Nuggets", 22000, "savory"],
+      ["a11", "Mushroom Toast", 25000, "savory"],
+      ["a12", "Mini Beef Pie", 27000, "savory"],
+      ["a13", "Vegetable Spring Roll", 20000, "savory"],
+      ["a14", "Margherita Toast", 26000, "savory"],
+      ["a15", "Chicken Quesadilla", 30000, "savory"],
+      ["a16", "Ham & Cheese Toastie", 28000, "savory"]
+    ];
+    const IMAGES = window.COFFEE_BOOK_PRODUCT_IMAGES || {};
+    const PRODUCTS = MENU_ROWS.map(([id, name, price, cat]) => ({
+      id, name, price, cat, img: (IMAGES[id] && IMAGES[id].url) || ""
+    }));
+    (window.COFFEE_BOOK_PROMOS || []).forEach((p) => {
+      PRODUCTS.push({ id: p.id, name: p.name, price: p.price, cat: "paket", img: p.img || "" });
+    });
+
+    const CATEGORIES = [
+      ["all", "Semua Menu"], ["coffee", "Kopi"], ["noncoffee", "Non-Kopi"],
+      ["sweet", "Manis"], ["savory", "Gurih"], ["paket", "Paket"]
+    ];
+
+    /* ---------- Konfigurasi tiap tab layanan ---------- */
+    const TABS = {
+      kritik: {
+        label: "Kritik",
+        products: true,
+        productTitle: "Klik Produk yang Ingin Dikritik (Opsional, Bisa Pilih Lebih dari Satu)",
+        sectionTitle: "Pilih Bagian Kritik (Produk, Pelayanan & Lainnya)",
+        messageLabel: "Isi Kritik & Harapan Perbaikan",
+        placeholder: "Tuliskan detail kritik Anda secara jelas (misalnya: kapan berkunjung, apa yang terjadi, dan perbaikan yang diharapkan)...",
+        sections: [
+          ["Rasa & Penyajian Minuman", "Rasa, takaran, suhu, dan tampilan minuman yang Anda terima."],
+          ["Camilan", "Rasa, kematangan, kesegaran, dan porsi camilan atau makanan."],
+          ["Koleksi & Kondisi Buku", "Pilihan judul, kondisi fisik buku, dan kerapian rak."],
+          ["Suasana & Kenyamanan Ruang", "Kebersihan, pencahayaan, suhu ruang, kebisingan, dan tempat duduk."],
+          ["Pelayanan & Kecepatan", "Keramahan staf, kecepatan penyajian, dan ketepatan pesanan."],
+          ["Website & Pemesanan", "Kendala saat memesan lewat website, keranjang, atau pembayaran."]
+        ]
+      },
+      menu: {
+        label: "Tanya Menu",
+        products: true,
+        productTitle: "Klik Produk yang Ingin Ditanyakan (Opsional, Bisa Pilih Lebih dari Satu)",
+        sectionTitle: "Pilih Jenis Pertanyaan",
+        messageLabel: "Pertanyaan Anda",
+        placeholder: "Tuliskan pertanyaan Anda tentang menu (misalnya: bahan, level manis, atau ketersediaan)...",
+        sections: [
+          ["Bahan & Alergen", "Komposisi bahan, kandungan susu, kacang, gluten, atau alergen lain."],
+          ["Rasa & Takaran", "Level manis, kekuatan kopi, ukuran, dan pilihan panas atau dingin."],
+          ["Ketersediaan", "Menu yang sedang tersedia, habis, atau musiman."],
+          ["Harga & Promo", "Harga terbaru, paket hemat, dan promo yang sedang berjalan."],
+          ["Rekomendasi", "Saran menu sesuai selera, teman membaca, atau untuk berdua."]
+        ]
+      },
+      saran: {
+        label: "Saran Layanan",
+        products: false,
+        sectionTitle: "Pilih Bagian yang Ingin Diberi Saran",
+        messageLabel: "Isi Saran Anda",
+        placeholder: "Tuliskan ide atau saran Anda agar Coffee and Book makin nyaman...",
+        sections: [
+          ["Menu Baru", "Ide minuman, camilan, atau paket yang ingin Anda lihat di menu."],
+          ["Koleksi Buku", "Judul, genre, atau tema buku yang ingin ditambahkan."],
+          ["Fasilitas & Suasana", "Colokan, Wi-Fi, tempat duduk, musik, atau dekorasi."],
+          ["Pelayanan", "Cara melayani, alur pemesanan, dan jam operasional."],
+          ["Website", "Fitur atau tampilan website yang bisa dibuat lebih baik."]
+        ]
+      },
+      reservasi: {
+        label: "Reservasi",
+        products: false,
+        sectionTitle: "Pilih Jenis Reservasi",
+        messageLabel: "Detail Reservasi",
+        placeholder: "Tuliskan tanggal, jam kedatangan, jumlah orang, dan kebutuhan khusus Anda...",
+        sections: [
+          ["Meja 1–2 Orang", "Cocok untuk membaca santai atau bekerja sendirian maupun berdua."],
+          ["Meja Grup 3–6 Orang", "Untuk diskusi, belajar kelompok, atau kumpul bersama teman."],
+          ["Acara & Bedah Buku", "Untuk komunitas, bedah buku, atau acara kecil. Mohon cantumkan jumlah peserta."],
+          ["Sudut Baca Tenang", "Area yang lebih tenang untuk fokus membaca."]
+        ]
+      }
+    };
+
+    /* ---------- State ---------- */
+    let activeTab = "kritik";
+    let activeCat = "all";
+    let activeSection = "";
+    const picked = new Map(); // id -> product
+
+    const rp = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+    const setStatus = (message, isError) => {
+      statusEl.textContent = message;
+      statusEl.dataset.state = isError ? "error" : "success";
+    };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+    /* ---------- Render ---------- */
+    const renderCats = () => {
+      catPills.innerHTML = CATEGORIES.map(([key, label]) =>
+        `<button type="button" class="cat-pill${key === activeCat ? " active" : ""}" data-cat="${key}" aria-pressed="${key === activeCat}">${label}</button>`
+      ).join("");
+    };
+
+    const renderProducts = () => {
+      const list = PRODUCTS.filter((p) => activeCat === "all" || p.cat === activeCat);
+      pickGrid.innerHTML = list.map((p) => {
+        const on = picked.has(p.id);
+        const img = p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : `<img alt="">`;
+        return `<label class="pick-card${on ? " selected" : ""}">
+          ${img}
+          <span class="pick-card-text"><span class="pick-card-name">${esc(p.name)}</span><span class="pick-card-price">${rp(p.price)}</span></span>
+          <input type="checkbox" value="${esc(p.id)}" aria-label="Pilih ${esc(p.name)}"${on ? " checked" : ""}>
+        </label>`;
+      }).join("");
+    };
+
+    const renderPicked = () => {
+      const n = picked.size;
+      pickedCount.textContent = n;
+      pickedRow.hidden = n === 0;
+      clearBtn.hidden = n === 0;
+      clearBtn.textContent = `Hapus Pilihan (${n})`;
+      pickedChips.innerHTML = [...picked.values()].map((p) =>
+        `<button type="button" class="picked-chip" data-remove="${esc(p.id)}" aria-label="Hapus ${esc(p.name)}">${esc(p.name)} <span aria-hidden="true">×</span></button>`
+      ).join("");
+    };
+
+    const renderSections = () => {
+      const cfg = TABS[activeTab];
+      const offset = cfg.products ? 2 : 1;
+      sectionTitle.textContent = `${offset}. ${cfg.sectionTitle}`;
+      sectionChips.innerHTML = cfg.sections.map(([label]) =>
+        `<button type="button" class="section-chip" data-section="${esc(label)}" aria-pressed="${label === activeSection}">${esc(label)}</button>`
+      ).join("");
+      const current = cfg.sections.find(([label]) => label === activeSection);
+      sectionHint.innerHTML = current ? `<b>${esc(current[0])}:</b> ${esc(current[1])}` : "";
+    };
+
+    const renderTab = () => {
+      const cfg = TABS[activeTab];
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === activeTab)));
+      productBox.hidden = !cfg.products;
+      if (cfg.products) productTitle.textContent = "1. " + cfg.productTitle;
+      messageLabel.textContent = cfg.messageLabel;
+      messageBox.placeholder = cfg.placeholder;
+      renderSections();
+    };
+
+    /* ---------- Event ---------- */
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (tab.dataset.tab === activeTab) return;
+        activeTab = tab.dataset.tab;
+        activeSection = "";
+        setStatus("", false);
+        renderTab();
+      });
+    });
+
+    catPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      renderCats();
+      renderProducts();
+    });
+
+    pickGrid.addEventListener("change", (e) => {
+      const box = e.target.closest('input[type="checkbox"]');
+      if (!box) return;
+      const product = PRODUCTS.find((p) => p.id === box.value);
+      if (!product) return;
+      if (box.checked) picked.set(product.id, product); else picked.delete(product.id);
+      box.closest(".pick-card").classList.toggle("selected", box.checked);
+      renderPicked();
+    });
+
+    pickedChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove]");
+      if (!btn) return;
+      picked.delete(btn.dataset.remove);
+      renderPicked();
+      renderProducts();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      picked.clear();
+      renderPicked();
+      renderProducts();
+    });
+
+    sectionChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".section-chip");
+      if (!btn) return;
+      activeSection = btn.dataset.section;
+      setStatus("", false);
+      renderSections();
+    });
+
+    /* ---------- Kirim ke WhatsApp ---------- */
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const cfg = TABS[activeTab];
+      const name = $("feedback-name").value.trim() || "Anonim";
+      const contact = $("feedback-contact").value.trim() || "Tidak dicantumkan";
+      const message = messageBox.value.trim();
+
+      if (!activeSection) {
+        setStatus("Pilih salah satu bagian terlebih dahulu.", true);
+        sectionChips.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (!message) {
+        setStatus("Isi pesan Anda terlebih dahulu.", true);
+        messageBox.focus();
+        return;
+      }
+
+      const productLines = cfg.products && picked.size
+        ? ["Produk terkait:", ...[...picked.values()].map((p) => `- ${p.name} (${rp(p.price)})`), ""]
+        : [];
+
+      const waNumber = typeof WHATSAPP_NUMBER === "string" && WHATSAPP_NUMBER ? WHATSAPP_NUMBER : "6285281585181";
+      const text = [
+        `Halo Coffee and Book, saya ingin menyampaikan: ${cfg.label}.`,
+        "",
+        `Bagian: ${activeSection}`,
+        `Nama: ${name}`,
+        `Kontak untuk respons: ${contact}`,
+        "",
+        ...productLines,
+        `${cfg.messageLabel}:`,
+        message
+      ].filter((line, i, arr) => line !== "" || (arr[i - 1] !== "" && i !== 0)).join("\n").trim();
+
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      setStatus("Pesan disiapkan untuk WhatsApp. Jika tab tidak terbuka, izinkan pop-up browser.", false);
+    });
+
+    renderCats();
+    renderProducts();
+    renderPicked();
+    renderTab();
+  });
+</script>
+</body>
+</html>
